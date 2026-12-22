@@ -276,13 +276,10 @@
             if (requestNote) requestNote.textContent = "";
           }, 1800);
         })
-        .catch(() => {
+        .catch((err) => {
+          console.error("EmailJS:", err);
           if (requestNote)
-            requestNote.textContent =
-              "Gagal mengirim otomatis. Membuka aplikasi email sebagai cadangan…";
-          window.setTimeout(() => {
-            openMailtoFallback({ name, email, message });
-          }, 900);
+            requestNote.textContent = `Gagal: ${err.status} - ${err.text || err.message}`;
         })
         .finally(() => {
           if (submitButton) submitButton.disabled = false;
