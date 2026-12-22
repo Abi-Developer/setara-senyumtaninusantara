@@ -3390,3 +3390,58 @@ html.forced-desktop-mode .intro-grid {
   grid-column: 1 / -1;
   border-right: 0;
 }
+
+/* Footer: logo agak ke atas, kalimat di bawahnya */
+.site-footer .footer-brand-wrap {
+  align-self: start;
+}
+
+.site-footer .footer-tagline {
+  margin: 0;
+  max-width: 260px;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 560px) and (max-width: 899px) {
+  .site-footer .footer-brand-wrap {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Footer desktop: logo lebih kecil, font tagline samakan dengan kolom lain */
+@media (min-width: 900px) {
+  .site-footer .footer-brand-wrap .footer-brand img {
+    height: 140px !important;
+    margin: -40px 0 -36px;
+  }
+
+  .site-footer .footer-tagline {
+    font-size: clamp(0.78rem, 0.9vw, 0.84rem);
+  }
+}
+
+/* Footer desktop: tagline & ikon sosmed diperkecil, logo dibesarkan sedikit */
+@media (min-width: 900px) {
+  .site-footer .footer-brand-wrap .footer-brand img {
+    height: 165px !important;
+    margin: -48px 0 -44px;
+  }
+
+  .site-footer .footer-brand-wrap .footer-tagline {
+    font-size: 0.72rem;
+    line-height: 1.6;
+    max-width: 240px;
+  }
+
+  .site-footer .footer-main .social-links a {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .site-footer .footer-main .social-links svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+}
