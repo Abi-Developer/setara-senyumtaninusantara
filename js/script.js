@@ -13,9 +13,9 @@
   detectForcedDesktopMode();
   window.addEventListener("resize", detectForcedDesktopMode);
   window.addEventListener("orientationchange", detectForcedDesktopMode);
-  const EMAILJS_PUBLIC_KEY = "Xl8zPi10_gdsLxD0X";
-  const EMAILJS_SERVICE_ID = "service_wqptp43";
-  const EMAILJS_TEMPLATE_ID = "template_ywjodr1";
+  const EMAILJS_PUBLIC_KEY = "bYLInAvQ278R9-qke";
+  const EMAILJS_SERVICE_ID = "service_femfd7h";
+  const EMAILJS_TEMPLATE_ID = "template_0iaygds";
   if (window.emailjs) {
     window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
