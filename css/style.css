@@ -3375,3 +3375,18 @@ html.forced-desktop-mode .intro-grid {
     height: 140px !important;
   }
 }
+/* Kartu produk: jarak judul dan kerapian garis */
+.product-card .product-title-row {
+  padding-bottom: 20px;
+}
+
+.product-card .spec-list > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.product-card .spec-list > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
