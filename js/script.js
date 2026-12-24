@@ -20,6 +20,8 @@
     window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
   const body = document.body;
+  const t = (enText, idText) =>
+    document.documentElement.lang === "id" ? idText : enText;
   const loader = document.getElementById("site-loader");
   const menuToggle = document.querySelector(".menu-toggle");
   const primaryNav = document.querySelector(".primary-nav");
@@ -32,7 +34,7 @@
     menuToggle.classList.remove("is-open");
     primaryNav.classList.remove("is-open");
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Buka navigasi");
+    menuToggle.setAttribute("aria-label", t("Open navigation", "Buka navigasi"));
     body.classList.remove("menu-open");
   };
   const openMenu = () => {
@@ -40,7 +42,7 @@
     menuToggle.classList.add("is-open");
     primaryNav.classList.add("is-open");
     menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Tutup navigasi");
+    menuToggle.setAttribute("aria-label", t("Close navigation", "Tutup navigasi"));
     body.classList.add("menu-open");
   };
   if (menuToggle && primaryNav) {
@@ -151,10 +153,7 @@
       if (!captionText) return;
       const activeSlide = slides[activeIndex];
       if (!activeSlide) return;
-      const lang = document.documentElement.lang === "en" ? "en" : "id";
-      const key = activeSlide.dataset.captionKey;
-      const enText = lang === "en" && key ? window.setaraEnDict?.[key] : null;
-      captionText.textContent = enText || activeSlide.dataset.caption || "";
+      captionText.textContent = activeSlide.dataset.caption || "";
     };
     window.setaraRefreshSliderCaption = updateActiveCaption;
     const goToSlide = (index) => {
@@ -254,7 +253,7 @@
       if (!name || !email || !message) {
         if (requestNote)
           requestNote.textContent =
-            "Mohon lengkapi semua kolom terlebih dahulu.";
+            t("Please fill in all fields first.", "Mohon lengkapi semua kolom terlebih dahulu.");
         return;
       }
       if (!window.emailjs) {
@@ -263,13 +262,13 @@
       }
       const submitButton = requestForm.querySelector(".request-submit");
       if (submitButton) submitButton.disabled = true;
-      if (requestNote) requestNote.textContent = "Mengirim permintaan…";
+      if (requestNote) requestNote.textContent = t("Sending your request…", "Mengirim permintaan…");
       window.emailjs
         .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { name, email, message })
         .then(() => {
           if (requestNote)
             requestNote.textContent =
-              "Permintaan berhasil dikirim. Terima kasih!";
+              t("Your request has been sent. Thank you!", "Permintaan berhasil dikirim. Terima kasih!");
           requestForm.reset();
           window.setTimeout(() => {
             closeRequestModal();
@@ -279,7 +278,7 @@
         .catch((err) => {
           console.error("EmailJS:", err);
           if (requestNote)
-            requestNote.textContent = `Gagal: ${err.status} - ${err.text || err.message}`;
+            requestNote.textContent = `${t("Failed", "Gagal")}: ${err.status} - ${err.text || err.message}`;
         })
         .finally(() => {
           if (submitButton) submitButton.disabled = false;
@@ -351,6 +350,102 @@
 /* SETARA — Multi-language switcher (ID default, EN toggle) */
 (() => {
   const STORAGE_KEY = "putri-nusantara-lang";
+  const id = {
+      "modal.submitArrow": "Kirim Permintaan <span aria-hidden=\"true\">→</span>",
+      "nav.beranda": "Beranda",
+      "nav.about": "Tentang Kami",
+      "nav.product": "Produk",
+      "nav.contact": "Kontak",
+      "nav.request": "Ajukan Permintaan",
+      "index.hero.eyebrow": "Dari Nusantara untuk dunia",
+      "index.hero.title": "PT SENYUM TANI <em>NUSANTARA</em>",
+      "index.hero.copy": "Membawa karakter terbaik kopi Indonesia dari kebun pilihan menuju mitra global, dengan kualitas yang terukur dan relasi yang berkelanjutan.",
+      "index.hero.explore": "Lihat Produk",
+      "index.hero.contact": "Hubungi Kami",
+      "index.badge.label": "Asli<br />Indonesia",
+      "index.intro.eyebrow": "Tentang Kami",
+      "index.intro.title": "Berakar dari asal.<br /><em>Siap untuk dunia.</em>",
+      "index.intro.p1": "SETARA adalah perusahaan ekspor kopi Indonesia yang berkomitmen menghadirkan green bean berkualitas tinggi dari petani lokal ke pasar internasional.",
+      "index.intro.p2": "Kami menjaga setiap tahap perjalanan kopi—dari pemilihan asal, kurasi mutu, hingga kesiapan ekspor—dengan fondasi kualitas, kepercayaan, dan keberlanjutan.",
+      "index.intro.trust1": "<strong>Asal pilihan</strong><br />Terhubung dengan kebun dan komunitas pilihan.",
+      "index.intro.trust2": "<strong>Berorientasi ekspor</strong><br />Setiap lot disiapkan dengan perhatian pada detail.",
+      "index.intro.link": "Kenali SETARA",
+      "index.map.title": "PT Senyum Tani Nusantara Ekspor menjangkau perdagangan pasar global",
+      "index.stats.tons.number": "<span class=\"count-num\" data-target=\"1000\">0</span>+ Ton",
+      "index.stats.tons.label": "Produksi Tahunan",
+      "index.stats.farmers.number": "<span class=\"count-num\" data-target=\"30\">0</span>+ Petani",
+      "index.stats.farmers.label": "Tahun Pengalaman",
+      "index.stats.global.number": "Global",
+      "index.stats.global.label": "Jangkauan Pasar",
+      "index.partner.eyebrow": "Kemitraan",
+      "index.partner.title": "Our <em>Partner</em>",
+      "index.partner.lead": "Kami bekerja sama dengan institusi terpercaya untuk memastikan kualitas dan layanan terbaik.",
+      "index.partner.cta": "Hubungi Kami",
+      "footer.pages.title": "Semua Halaman",
+      "footer.products.title": "Produk Kami",
+      "footer.contact.title": "Hubungi Kami",
+      "footer.copyright": "Copyright © 2026 SETARA — Senyum Tani Nusantara. Seluruh hak cipta dilindungi.",
+      "footer.backtotop": "Kembali ke atas <span aria-hidden=\"true\">↑</span>",
+      "modal.eyebrow": "Ajukan Permintaan",
+      "modal.title": "Ceritakan kebutuhan Anda",
+      "modal.lead": "Isi form singkat ini, permintaan Anda akan langsung dibuka lewat aplikasi email menuju tim kami.",
+      "modal.label.name": "Nama",
+      "modal.label.email": "Email",
+      "modal.label.message": "Permintaan",
+      "modal.submit": "Kirim Permintaan",
+      "about.breadcrumb": "Tentang Kami",
+      "about.hero.eyebrow": "Kisah kami",
+      "about.hero.title": "PT SENYUM <em>TANI NUSANTARA</em>",
+      "about.hero.lead": "Jembatan tepercaya antara asal kopi Indonesia yang istimewa dengan para pembeli terbaik di dunia.",
+      "about.story.eyebrow": "Siapa kami",
+      "about.story.title": "Perjalanan ekspor yang lebih baik dimulai dari <em>asalnya.</em>",
+      "about.story.p1": "Kami hadir untuk memperkenalkan kekayaan kopi Indonesia melalui green bean yang dipilih dengan cermat. Kami membangun hubungan yang bertumbuh bersama petani, mitra pengolahan, dan pembeli internasional.",
+      "about.story.p2": "Dengan perhatian pada konsistensi, transparansi, dan kesiapan ekspor, kami merawat setiap lot agar karakter khas asalnya tetap sampai ke tujuan.",
+      "about.story.signature": "<strong>SETARA</strong><br />Perusahaan Ekspor Kopi Indonesia",
+      "about.origin.card": "<strong>Indonesia</strong><br />Lanskap dengan karakter kopi yang khas di tiap daerahnya.",
+      "about.values.eyebrow": "Yang memandu kami",
+      "about.values.title": "Dibangun di atas <em>nilai-nilai</em> yang abadi.",
+      "about.values.desc": "Keempat prinsip ini menjaga cara kami memilih, memproses, dan memperkenalkan kopi Indonesia ke pasar dunia.",
+      "about.value1.title": "Sumber Terpercaya",
+      "about.value1.desc": "Dipilih langsung dari petani lokal terbaik dengan standar kualitas yang terjaga.",
+      "about.value2.title": "Proses Higienis",
+      "about.value2.desc": "Diproses melalui sistem produksi yang bersih, aman, dan memenuhi standar operasional.",
+      "about.value3.title": "Jaminan Mutu",
+      "about.value3.desc": "Setiap produk melewati proses inspeksi dan kurasi untuk memastikan kualitas terbaik.",
+      "about.value4.title": "Kemitraan Berkelanjutan",
+      "about.value4.desc": "Mendukung kesejahteraan petani melalui praktik bisnis yang adil, transparan, dan berkelanjutan.",
+      "about.values.pdf": "Lihat PDF Company Profile",
+      "about.gallery.eyebrow": "Di balik biji kopi",
+      "about.gallery.title": "Dari pembibitan menuju <em>kebun yang terus tumbuh.</em>",
+      "about.gallery.desc": "Sekilas proses di lapangan — bagaimana setiap bibit dirawat sebelum menjadi kopi yang siap diekspor.",
+      "about.quote": "Kami percaya kemitraan kopi yang paling kuat lahir dari kejelasan, perhatian, dan rasa hormat bersama terhadap asalnya.",
+      "product.breadcrumb": "Produk",
+      "product.hero.eyebrow": "Biji Kopi pilihan",
+      "product.hero.title": "Produk <em>Kami</em>",
+      "product.hero.lead": "Green bean Indonesia dengan karakter khas, dipilih dengan standar ekspor yang memperhatikan kualitas, profil rasa, dan konsistensi.",
+      "product.intro.eyebrow": "Pilihan Kami",
+      "product.intro.title": "Portofolio green bean dengan <em>karakter yang jelas.</em>",
+      "product.intro.desc": "Setiap lot merupakan undangan untuk mengeksplorasi karakter khas kopi Indonesia. Hubungi tim kami untuk asal, ketersediaan, dan spesifikasi lot terbaru.",
+      "product.spec.process": "Proses",
+      "product.link": "Minta detail",
+      "product.note.eyebrow": "Dibuat untuk kebutuhan Anda",
+      "product.note.title": "Mencari profil kopi yang disesuaikan?",
+      "product.note.cta": "Hubungi tim kami",
+      "contact.breadcrumb": "Kontak",
+      "contact.hero.eyebrow": "Mari terhubung",
+      "contact.hero.title": "Hubungi <em>Kami</em>",
+      "contact.hero.lead": "Mari mulai percakapan tentang kebutuhan kopi Anda. Kami siap membantu menemukan lot yang tepat untuk pasar Anda.",
+      "contact.card.email.note": "Business & Export Partnership",
+      "contact.card.phone.label": "Nomor HP",
+      "contact.card.phone.note": "Tersedia sesuai janji temu",
+      "contact.card.address.label": "Alamat",
+      "contact.card.address.note": "Melayani mitra di seluruh dunia",
+      "contact.map.eyebrow": "Temukan kami",
+      "contact.map.title": "Dari Indonesia, <em>untuk dunia.</em>",
+      "contact.closing.eyebrow": "Kemitraan dimulai di sini",
+      "contact.closing.desc": "Untuk ketersediaan lot, spesifikasi, atau diskusi kemitraan, silakan kirimkan email kepada tim kami.",
+      "contact.closing.link": "Kirim email"
+  };
   const en = {
     "nav.beranda": "Home",
     "nav.about": "About Us",
@@ -494,9 +589,16 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (!originals.has(el)) originals.set(el, el.innerHTML);
-      el.innerHTML = lang === "en" && en[key] ? en[key] : originals.get(el);
+      el.innerHTML = lang === "id" && id[key] ? id[key] : originals.get(el);
     });
     document.documentElement.setAttribute("lang", lang);
+    document.querySelectorAll("[data-caption-id]").forEach((el) => {
+      el.dataset.captionEn = el.dataset.captionEn || el.dataset.caption;
+      const text = lang === "id" ? el.dataset.captionId : el.dataset.captionEn;
+      el.dataset.caption = text;
+      const label = el.querySelector(".gallery-item-caption");
+      if (label) label.textContent = text;
+    });
     document.querySelectorAll("[data-lang-option]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.langOption === lang);
     });
@@ -513,11 +615,11 @@
     const wrap = document.createElement("div");
     wrap.className = "lang-switcher";
     wrap.innerHTML = `
-      <button type="button" class="lang-switcher-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Ganti bahasa">
+      <button type="button" class="lang-switcher-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
         <span class="lang-globe" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 4 5.8 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.8-4-9s1.5-6.4 4-9Z"></path></svg>
         </span>
-        <span data-lang-current>ID</span>
+        <span data-lang-current>EN</span>
         <span class="lang-chevron" aria-hidden="true">▾</span>
       </button>
       <div class="lang-switcher-menu" role="menu">
