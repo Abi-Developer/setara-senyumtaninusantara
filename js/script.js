@@ -573,7 +573,7 @@
   window.addEventListener("resize", updateFloatingButtonOffsets);
   document.addEventListener("DOMContentLoaded", () => {
     buildSwitcher();
-    applyLanguage(localStorage.getItem(STORAGE_KEY) || "id");
+    applyLanguage(localStorage.getItem(STORAGE_KEY) || "en");
     updateFloatingButtonOffsets();
   });
 })();
