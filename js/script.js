@@ -349,7 +349,7 @@
 })();
 /* SETARA — Multi-language switcher (ID default, EN toggle) */
 (() => {
-  const STORAGE_KEY = "putri-nusantara-lang";
+  const STORAGE_KEY = "setara-lang";
   const id = {
       "modal.submitArrow": "Kirim Permintaan <span aria-hidden=\"true\">→</span>",
       "nav.beranda": "Beranda",
