@@ -1,0 +1,5 @@
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header add Link "</llms.txt>; rel=\"describedby\""
+  </FilesMatch>
+</IfModule>
