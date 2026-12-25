@@ -1,0 +1,13 @@
+# SETARA - PT Senyum Tani Nusantara
+
+> Indonesian green coffee bean supplier and exporter based in Wonosobo, Central Java.
+
+## Pages
+- [Home](https://senyumtaninusantara.com/): Company overview
+- [About Us](https://senyumtaninusantara.com/about.html): Company story, values and gallery
+- [Products](https://senyumtaninusantara.com/product.html): Arabica Gayo Aceh and Arabica Java Ijen green beans
+- [Contact](https://senyumtaninusantara.com/contact.html): Email, phone and address
+
+## Contact
+- Email: info@senyumtaninusantara.com
+- WhatsApp: +62 823-3278-8984
