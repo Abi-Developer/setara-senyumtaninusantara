@@ -360,7 +360,7 @@
       "privacy.4": "Layanan pihak ketiga",
       "privacy.5": "Pesan form dikirim melalui EmailJS dan penyedia email kami. Web ini juga memuat Google Fonts, Google Maps, dan skrip dari jsDelivr. Penyedia tersebut dapat menerima data teknis seperti alamat IP Anda.",
       "privacy.6": "Penyimpanan di browser",
-      "privacy.7": "Kami menyimpan pilihan bahasa di browser Anda agar web terbuka dalam bahasa itu pada kunjungan berikutnya.",
+      "privacy.7": "Kami menyimpan pilihan bahasa di browser Anda selama Anda menjelajahi web ini.",
       "privacy.8": "Pilihan Anda",
       "privacy.9": "Anda dapat meminta untuk melihat, memperbaiki, atau menghapus data yang Anda kirim dengan menghubungi <a href=\"mailto:info@senyumtaninusantara.com\">info@senyumtaninusantara.com</a>.",
       "modal.submitArrow": "Kirim Permintaan <span aria-hidden=\"true\">→</span>",
@@ -620,7 +620,7 @@
     window.setaraRefreshSliderCaption?.();
   };
   const setLanguage = (lang) => {
-    localStorage.setItem(STORAGE_KEY, lang);
+    sessionStorage.setItem(STORAGE_KEY, lang);
     applyLanguage(lang);
   };
   const buildSwitcher = () => {
@@ -687,7 +687,7 @@
   window.addEventListener("resize", updateFloatingButtonOffsets);
   document.addEventListener("DOMContentLoaded", () => {
     buildSwitcher();
-    applyLanguage(localStorage.getItem(STORAGE_KEY) || "en");
+    applyLanguage(sessionStorage.getItem(STORAGE_KEY) || "en");
     updateFloatingButtonOffsets();
   });
 })();
