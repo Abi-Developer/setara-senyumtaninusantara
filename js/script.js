@@ -351,6 +351,18 @@
 (() => {
   const STORAGE_KEY = "setara-lang";
   const id = {
+      "privacy.title": "Kebijakan <em>Privasi</em>",
+      "footer.privacy": "Kebijakan Privasi",
+      "privacy.0": "Data yang kami kumpulkan",
+      "privacy.1": "Saat memakai form permintaan, Anda memberikan nama, alamat email, dan isi pesan.",
+      "privacy.2": "Cara kami menggunakannya",
+      "privacy.3": "Data ini hanya dipakai untuk membalas permintaan Anda dan menindaklanjuti kemungkinan kerja sama. Kami tidak menjual data Anda.",
+      "privacy.4": "Layanan pihak ketiga",
+      "privacy.5": "Pesan form dikirim melalui EmailJS dan penyedia email kami. Web ini juga memuat Google Fonts, Google Maps, dan skrip dari jsDelivr. Penyedia tersebut dapat menerima data teknis seperti alamat IP Anda.",
+      "privacy.6": "Penyimpanan di browser",
+      "privacy.7": "Kami menyimpan pilihan bahasa di browser Anda agar web terbuka dalam bahasa itu pada kunjungan berikutnya.",
+      "privacy.8": "Pilihan Anda",
+      "privacy.9": "Anda dapat meminta untuk melihat, memperbaiki, atau menghapus data yang Anda kirim dengan menghubungi <a href=\"mailto:info@senyumtaninusantara.com\">info@senyumtaninusantara.com</a>.",
       "modal.submitArrow": "Kirim Permintaan <span aria-hidden=\"true\">→</span>",
       "nav.beranda": "Beranda",
       "nav.about": "Tentang Kami",
